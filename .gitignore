@@ -1,0 +1,13 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+output/
+.taste-skill/
+.env*
+*.local
+*.log
+*backup*.json
+*.tsbuildinfo
+.DS_Store
+!schemas/backup.schema.json

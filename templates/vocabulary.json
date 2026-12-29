@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "replace-set-id",
+  "name": "请替换词库名称",
+  "exam": "",
+  "date": "",
+  "created": "2026-12-29",
+  "revision": 1,
+  "words": [
+    {
+      "id": "w161",
+      "no": 161,
+      "en": "although",
+      "zh": "虽然",
+      "aliases": [
+        "尽管"
+      ],
+      "pos": "conj.",
+      "source": "原始词表 161–200 · 中文为参考释义",
+      "reviewed": false
+    }
+  ]
+}

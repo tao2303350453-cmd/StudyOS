@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "replace-q1",
+      "subject": "computer",
+      "chapter": "章节名",
+      "topic": "知识点",
+      "scope": "考试范围",
+      "kind": "单选题",
+      "stem": "请替换题干",
+      "options": [
+        "选项一",
+        "选项二"
+      ],
+      "answers": [
+        "选项一"
+      ],
+      "analysis": "请填写解析",
+      "difficulty": "基础",
+      "points": 2,
+      "tags": [],
+      "code": "",
+      "language": "python",
+      "image": "",
+      "formula": "",
+      "passage": "",
+      "source": "请填写来源"
+    }
+  ],
+  "materials": [
+    {
+      "subject": "computer",
+      "id": "replace-note",
+      "type": "知识点笔记",
+      "title": "请替换标题",
+      "body": "Markdown 正文",
+      "url": ""
+    },
+    {
+      "subject": "computer",
+      "id": "replace-paper",
+      "title": "请替换试卷名称",
+      "type": "模拟试卷",
+      "date": "",
+      "questionIds": [
+        "replace-q1"
+      ],
+      "minutes": 30
+    }
+  ]
+}

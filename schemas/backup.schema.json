@@ -1,0 +1,855 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "decks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "number",
+            "const": 1
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "daily": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "exam": {
+            "default": "",
+            "type": "string"
+          },
+          "date": {
+            "default": "",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ]
+          },
+          "created": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "archived": {
+            "default": false,
+            "type": "boolean"
+          },
+          "words": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_-]+$"
+                },
+                "source": {
+                  "default": "",
+                  "type": "string"
+                },
+                "no": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "en": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "[a-z]"
+                },
+                "zh": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "aliases": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "pos": {
+                  "default": "",
+                  "type": "string"
+                },
+                "ipa": {
+                  "default": "",
+                  "type": "string"
+                },
+                "audio": {
+                  "default": "",
+                  "type": "string"
+                },
+                "other": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "example": {
+                  "default": "",
+                  "type": "string"
+                },
+                "hint": {
+                  "default": "",
+                  "type": "string"
+                },
+                "forms": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "lemma": {
+                  "default": "",
+                  "type": "string"
+                },
+                "reviewed": {
+                  "default": false,
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "no",
+                "en",
+                "zh"
+              ]
+            }
+          },
+          "revision": {
+            "default": 1,
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "version",
+          "id",
+          "name",
+          "created",
+          "words"
+        ]
+      }
+    },
+    "current": {
+      "type": "string"
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subject": {
+            "type": "string",
+            "enum": [
+              "chinese",
+              "english",
+              "computer",
+              "iot"
+            ]
+          },
+          "deck": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "items": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "q": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^[a-zA-Z0-9_-]+$"
+                    },
+                    "source": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "subject": {
+                      "type": "string",
+                      "enum": [
+                        "chinese",
+                        "english",
+                        "computer",
+                        "iot"
+                      ]
+                    },
+                    "chapter": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "topic": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "tags": {
+                      "default": [],
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "scope": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "单选题",
+                        "多选题",
+                        "判断题",
+                        "填空题",
+                        "程序填空题",
+                        "代码选择题",
+                        "简答题",
+                        "计算题",
+                        "阅读理解题",
+                        "完形填空题",
+                        "默写题",
+                        "综合题"
+                      ]
+                    },
+                    "stem": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "options": {
+                      "default": [],
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "answers": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "analysis": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "difficulty": {
+                      "default": "基础",
+                      "type": "string"
+                    },
+                    "points": {
+                      "default": 1,
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "image": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "formula": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "code": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "language": {
+                      "default": "python",
+                      "type": "string"
+                    },
+                    "passage": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "manual": {
+                      "default": false,
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "subject",
+                    "kind",
+                    "stem",
+                    "answers"
+                  ]
+                },
+                "word": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^[a-zA-Z0-9_-]+$"
+                    },
+                    "source": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "no": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "en": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "[a-z]"
+                    },
+                    "zh": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "aliases": {
+                      "default": [],
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "pos": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "ipa": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "audio": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "other": {
+                      "default": [],
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "example": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "hint": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "forms": {
+                      "default": [],
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "lemma": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "reviewed": {
+                      "default": false,
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "no",
+                    "en",
+                    "zh"
+                  ]
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "英文写中文",
+                    "英文选中文",
+                    "中文选英文",
+                    "中文写英文",
+                    "单词卡片",
+                    "混合考试"
+                  ]
+                },
+                "input": {
+                  "default": "",
+                  "type": "string"
+                },
+                "picks": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "mark": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "flipped": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "result": {
+                  "type": "string",
+                  "enum": [
+                    "对",
+                    "错",
+                    "待确认",
+                    "未答"
+                  ]
+                },
+                "level": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3
+                },
+                "at": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "q"
+              ]
+            }
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "exam": {
+            "type": "boolean"
+          },
+          "reveal": {
+            "type": "boolean"
+          },
+          "back": {
+            "type": "boolean"
+          },
+          "minutes": {
+            "type": "number",
+            "minimum": 0
+          },
+          "sensitive": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "subject",
+          "items",
+          "index",
+          "start",
+          "seconds",
+          "exam",
+          "reveal",
+          "back",
+          "minutes",
+          "sensitive"
+        ]
+      }
+    },
+    "favorites": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "removed": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "materials": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "source": {
+            "default": "",
+            "type": "string"
+          },
+          "subject": {
+            "type": "string",
+            "enum": [
+              "chinese",
+              "english",
+              "computer",
+              "iot"
+            ]
+          },
+          "chapter": {
+            "default": "",
+            "type": "string"
+          },
+          "topic": {
+            "default": "",
+            "type": "string"
+          },
+          "tags": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "scope": {
+            "default": "",
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "章节",
+              "考试范围",
+              "知识点笔记",
+              "学习资料",
+              "课堂 PPT",
+              "老师原题",
+              "模拟试卷"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "default": "",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ]
+          },
+          "body": {
+            "default": "",
+            "type": "string"
+          },
+          "url": {
+            "default": "",
+            "type": "string"
+          },
+          "questionIds": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "minutes": {
+            "default": 0,
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "subject",
+          "type",
+          "title"
+        ]
+      }
+    },
+    "questions": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "source": {
+            "default": "",
+            "type": "string"
+          },
+          "subject": {
+            "type": "string",
+            "enum": [
+              "chinese",
+              "english",
+              "computer",
+              "iot"
+            ]
+          },
+          "chapter": {
+            "default": "",
+            "type": "string"
+          },
+          "topic": {
+            "default": "",
+            "type": "string"
+          },
+          "tags": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "scope": {
+            "default": "",
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "单选题",
+              "多选题",
+              "判断题",
+              "填空题",
+              "程序填空题",
+              "代码选择题",
+              "简答题",
+              "计算题",
+              "阅读理解题",
+              "完形填空题",
+              "默写题",
+              "综合题"
+            ]
+          },
+          "stem": {
+            "type": "string",
+            "minLength": 1
+          },
+          "options": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "answers": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "analysis": {
+            "default": "",
+            "type": "string"
+          },
+          "difficulty": {
+            "default": "基础",
+            "type": "string"
+          },
+          "points": {
+            "default": 1,
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "image": {
+            "default": "",
+            "type": "string"
+          },
+          "formula": {
+            "default": "",
+            "type": "string"
+          },
+          "code": {
+            "default": "",
+            "type": "string"
+          },
+          "language": {
+            "default": "python",
+            "type": "string"
+          },
+          "passage": {
+            "default": "",
+            "type": "string"
+          },
+          "manual": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "subject",
+          "kind",
+          "stem",
+          "answers"
+        ]
+      }
+    },
+    "theme": {
+      "default": "自动",
+      "type": "string",
+      "enum": [
+        "自动",
+        "浅色",
+        "深色"
+      ]
+    },
+    "layout": {
+      "default": "自动",
+      "type": "string",
+      "enum": [
+        "自动",
+        "桌面",
+        "手机"
+      ]
+    },
+    "settings": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "auto": {
+            "default": false,
+            "type": "boolean"
+          },
+          "delay": {
+            "default": 1,
+            "type": "number",
+            "minimum": 0.2,
+            "maximum": 15
+          },
+          "explain": {
+            "default": true,
+            "type": "boolean"
+          },
+          "hint": {
+            "default": false,
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "daily": {
+      "default": 40,
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "hidden": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "revision": {
+      "default": 0,
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "filenames": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "attachments": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "version",
+    "decks",
+    "current",
+    "runs"
+  ]
+}

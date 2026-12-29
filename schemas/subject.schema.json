@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "questions": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "source": {
+            "default": "",
+            "type": "string"
+          },
+          "subject": {
+            "type": "string",
+            "enum": [
+              "chinese",
+              "english",
+              "computer",
+              "iot"
+            ]
+          },
+          "chapter": {
+            "default": "",
+            "type": "string"
+          },
+          "topic": {
+            "default": "",
+            "type": "string"
+          },
+          "tags": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "scope": {
+            "default": "",
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "单选题",
+              "多选题",
+              "判断题",
+              "填空题",
+              "程序填空题",
+              "代码选择题",
+              "简答题",
+              "计算题",
+              "阅读理解题",
+              "完形填空题",
+              "默写题",
+              "综合题"
+            ]
+          },
+          "stem": {
+            "type": "string",
+            "minLength": 1
+          },
+          "options": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "answers": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "analysis": {
+            "default": "",
+            "type": "string"
+          },
+          "difficulty": {
+            "default": "基础",
+            "type": "string"
+          },
+          "points": {
+            "default": 1,
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "image": {
+            "default": "",
+            "type": "string"
+          },
+          "formula": {
+            "default": "",
+            "type": "string"
+          },
+          "code": {
+            "default": "",
+            "type": "string"
+          },
+          "language": {
+            "default": "python",
+            "type": "string"
+          },
+          "passage": {
+            "default": "",
+            "type": "string"
+          },
+          "manual": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "subject",
+          "kind",
+          "stem",
+          "answers"
+        ]
+      }
+    },
+    "materials": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "source": {
+            "default": "",
+            "type": "string"
+          },
+          "subject": {
+            "type": "string",
+            "enum": [
+              "chinese",
+              "english",
+              "computer",
+              "iot"
+            ]
+          },
+          "chapter": {
+            "default": "",
+            "type": "string"
+          },
+          "topic": {
+            "default": "",
+            "type": "string"
+          },
+          "tags": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "scope": {
+            "default": "",
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "章节",
+              "考试范围",
+              "知识点笔记",
+              "学习资料",
+              "课堂 PPT",
+              "老师原题",
+              "模拟试卷"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "default": "",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ]
+          },
+          "body": {
+            "default": "",
+            "type": "string"
+          },
+          "url": {
+            "default": "",
+            "type": "string"
+          },
+          "questionIds": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "minutes": {
+            "default": 0,
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "subject",
+          "type",
+          "title"
+        ]
+      }
+    }
+  },
+  "required": [
+    "version"
+  ]
+}
