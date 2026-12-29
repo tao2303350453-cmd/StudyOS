@@ -74,8 +74,51 @@ export async function restoreFiles(
   );
   for (const [file, id] of pairs) await putFile(file, id);
 }
+// IndexedDB can abort an in-flight transaction when a tab reloads.
+// Journal only pending changes on pagehide. Never replay over another tab.
+const journalKey = db.name + ":unflushed";
+const writer = crypto.randomUUID();
+let committed = 0;
+let pending: State | undefined;
+addEventListener("pagehide", () => {
+  if (!pending || blocked || pending.revision <= committed) return;
+  try {
+    sessionStorage.setItem(
+      journalKey,
+      JSON.stringify({ writer, committed, state: pending }),
+    );
+  } catch {
+    /* Storage may be full or unavailable. IndexedDB remains primary. */
+  }
+});
+async function readState() {
+  let raw = await table.get("state");
+  let text: string | null;
+  try {
+    text = sessionStorage.getItem(journalKey);
+  } catch {
+    return raw;
+  }
+  if (!text) return raw;
+  const draft = JSON.parse(text);
+  const restored = stateSchema.parse(draft.state);
+  raw = await db.transaction("rw", table, async () => {
+    const current = await table.get("state");
+    const revision = current?.revision ?? 0;
+    if (
+      restored.revision <= revision ||
+      (revision !== draft.committed && current?.writer !== draft.writer)
+    )
+      return current;
+    await table.put({ ...restored, writer }, "state");
+    return restored;
+  });
+  sessionStorage.removeItem(journalKey);
+  return raw;
+}
 export async function load() {
-  const raw = await table.get("state");
+  const raw = await readState();
+  committed = raw?.revision ?? 0;
   const s = raw
     ? migrate(raw)
     : stateSchema.parse({
@@ -112,15 +155,19 @@ let queue = Promise.resolve();
 let blocked = false;
 export function save(s: State, onerror: (msg: string) => void) {
   const revision = s.revision;
+  pending = s;
   queue = queue
     .then(() =>
       db.transaction("rw", table, async () => {
         if (blocked) return;
         if (((await table.get("state"))?.revision ?? 0) !== revision - 1)
           throw Error("其他标签页已保存新进度。请先导出当前备份，再刷新此页。");
-        await table.put(s, "state");
+        await table.put({ ...s, writer }, "state");
       }),
     )
+    .then(() => {
+      if (!blocked) committed = revision;
+    })
     .catch((e) => {
       blocked = true;
       onerror(String(e));

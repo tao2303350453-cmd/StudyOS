@@ -217,6 +217,24 @@ test("语境选词仿卷，25 题百分制、刷新续答、答题卡与重练",
   await expect(p.locator(".paper header")).toContainText("1 / 1");
   await expect(p.locator(".sentence")).toBeVisible();
 });
+test("连点选项后立即断网刷新保留最后一次改选", async ({ page: p, context }) => {
+  await visit(p, "words/模拟考试");
+  await btn(p, "仿卷 · 25 题 × 4 分").click();
+  await p.getByText("开始考试").click();
+  await expect(p.locator(".sentence")).toBeVisible();
+  await p.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await context.setOffline(true);
+  for (const k of [0, 3, 1]) {
+    await p.locator(".choices button").nth(k).click();
+    await p.reload();
+    await expect(p.locator(".choices button").nth(k)).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  }
+});
 test("浏览器关闭重开保留进度", async ({}, info) => {
   const dir = info.outputPath("profile");
   const launch = () =>

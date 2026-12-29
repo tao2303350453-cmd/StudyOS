@@ -2,6 +2,10 @@
 
 运行 npm run check，依次执行 ESLint、Vitest、数据校验、tsc、Vite 生产构建、离线制品生成和 Playwright。生产预览默认 localhost 4173。测试使用全新 Chromium 上下文与临时用户目录，不读取个人浏览器。报告生成在 playwright-report/index.html 与 test-results/results.json；持续集成保留 HTML 制品七天。截图在 output/playwright。
 
+## 1.1.1 断网快速刷新
+
+本地 18 项单元测试和 18 项 Chromium 用例通过。补充断网后立即改选并刷新，按钮的 aria-pressed 状态须保留。单独检查多标签页写入冲突。
+
 ## 1.1.0 语境选词
 
 本地通过 18 项单元测试和 17 项 Chromium 测试。新增 40 题逐项核对、旧词库补齐与隔离、25 题百分制仿卷全流程。测试固定一个错答并验证 96 分、刷新保留答案位置、交卷前不反馈、交卷后答题卡和错题重练。六种尺寸追加语境选词坐标和溢出断言。
