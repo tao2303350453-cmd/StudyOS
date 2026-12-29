@@ -16,4 +16,5 @@
 - 各科在 content/学科/ 下新增 JSON。知识点用 materials 项，题目用 questions 项，题型见 model.ts 的 kinds。每题的 id、subject、kind、stem、answers 必填，其他字段见模板；选择答案存选项原文。模拟试卷以 questionIds 引用同包题目，不跨科。阅读子题按相同 passage 分开建题。静态附件放在 public/materials/学科/，链接用 ./materials/…。
 - runs 记录 id、subject、可选 deck、exam、minutes、back、start/end 毫秒、seconds、index 和 items。每个 item 保存原题 q、可选 word、mode、input/picks、mark、result、level、at。考试前不写入评分，不允许提前显示参考答案。历史题序、选项、得分和原始内容应可复原。
 - 桌面侧栏与右侧答题卡，手机底部导航与答题卡抽屉。固定 .studio 内只有 .question 滚动正文；.controls 是独立行，不能放入题干、解析或随图片变化。保留安全区、虚拟键盘适配、可触控面积、IME 和输入框保护。修改后实测六种尺寸按钮坐标与深色模式。
+- 语境选词按词条提供 cloze.stem、distractors、analysis。模板在 templates/vocabulary-cloze.json。保证每个句子只有一个正确选项，干扰项属于同一词库。严禁将原卷照片作为网站资源提交。
 - 测试样例仅在 tests 中构造。正式初始内容严格为 161–200。测试不得操作真实用户浏览器资料。敏感数据禁止放入日志、截图、CI 制品和 Git。

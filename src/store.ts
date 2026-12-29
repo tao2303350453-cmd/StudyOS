@@ -1,6 +1,7 @@
 import Dexie from "dexie";
 import {
   migrate,
+  addMissingClozes,
   packSchema,
   setSchema,
   stateSchema,
@@ -84,8 +85,12 @@ export async function load() {
         current: "",
         favorites: [],
       });
+  return includePublished(s);
+}
+export function includePublished(s: State) {
   for (const d of decks) {
     const local = s.decks.find((x) => x.id === d.id);
+    if (local) addMissingClozes(local, d);
     if (!local && !s.removed.includes(d.id)) s.decks.push(d);
     else if (local && local.revision < d.revision && !local.archived) {
       const extra = d.words.filter(

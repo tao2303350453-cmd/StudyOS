@@ -2,6 +2,8 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import {
   type Item,
+  addMissingClozes,
+  supportsCloze,
   setSchema,
   wordSchema,
   migrate,
@@ -80,6 +82,33 @@ describe("词库完整性", () => {
       expect(grade({ ...i, input })).toBe("对");
     expect(grade({ ...i, input: "不是虽然" })).toBe("待确认");
     expect(grade(i)).toBe("未答");
+  });
+  it("旧词库只补配套题，不覆盖本机改动或跨库复制", () => {
+    const old = setSchema.parse({
+      ...d,
+      words: d.words.map((w) => ({ ...w, cloze: undefined, zh: "本机释义" })),
+    });
+    expect(supportsCloze(old)).toBe(false);
+    addMissingClozes(old, { ...d, id: "different" });
+    expect(old.words[0].cloze).toBeUndefined();
+    addMissingClozes(old, d);
+    expect(supportsCloze(old)).toBe(true);
+    expect(old.words[0].zh).toBe("本机释义");
+    expect(
+      setSchema.safeParse({ ...old, words: old.words.slice(0, 3) }).success,
+    ).toBe(false);
+  });
+  it("语境句唯一，每个答案均为原形态，干扰项仅来自本库", () => {
+    expect(new Set(d.words.map((w) => w.cloze!.stem)).size).toBe(40);
+    for (const w of d.words) {
+      const i = vocabItem(d, w, "语境选词");
+      expect(i.q.answers).toEqual([w.en]);
+      expect(i.q.stem.toLowerCase()).not.toContain(w.en.toLowerCase());
+      for (const o of i.q.options) {
+        expect(d.words.some((x) => x.en === o)).toBe(true);
+        expect(grade({ ...i, picks: [o] })).toBe(o === w.en ? "对" : "错");
+      }
+    }
   });
   it("大小写和短语", () => {
     const i = {

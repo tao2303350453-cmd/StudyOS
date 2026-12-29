@@ -32,6 +32,26 @@ const overlap = (w: Word, x: Word) =>
   w.en.toLowerCase() === x.en.toLowerCase();
 export function vocabItem(deck: Deck, w: Word, mode: Mode): Item {
   if (mode === "混合考试") mode = shuffle(modes.slice(0, 4))[0];
+  if (mode === "语境选词") {
+    const entry = w.cloze;
+    if (
+      !entry ||
+      !entry.distractors.every((x) => deck.words.some((y) => y.en === x))
+    )
+      throw Error("请先为当前词库补齐语境题。");
+    const q = qSchema.parse({
+      id: w.id,
+      subject: "english",
+      kind: "单选题",
+      stem: entry.stem,
+      options: shuffle([w.en, ...entry.distractors]),
+      answers: [w.en],
+      topic: w.en,
+      analysis: entry.analysis,
+      source: "词库配套语境练习",
+    });
+    return { ...questionItem(q), word: w, mode };
+  }
   const reverse = mode.startsWith("中文");
   const value = (x: Word) => (reverse ? x.en : x.zh);
   const options: string[] = [];

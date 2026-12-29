@@ -117,6 +117,33 @@
                   "default": "",
                   "type": "string"
                 },
+                "cloze": {
+                  "type": "object",
+                  "properties": {
+                    "stem": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "distractors": {
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "analysis": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "stem",
+                    "distractors",
+                    "analysis"
+                  ]
+                },
                 "hint": {
                   "default": "",
                   "type": "string"
@@ -381,6 +408,33 @@
                       "default": "",
                       "type": "string"
                     },
+                    "cloze": {
+                      "type": "object",
+                      "properties": {
+                        "stem": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "distractors": {
+                          "minItems": 3,
+                          "maxItems": 3,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "analysis": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "stem",
+                        "distractors",
+                        "analysis"
+                      ]
+                    },
                     "hint": {
                       "default": "",
                       "type": "string"
@@ -417,7 +471,8 @@
                     "中文选英文",
                     "中文写英文",
                     "单词卡片",
-                    "混合考试"
+                    "混合考试",
+                    "语境选词"
                   ]
                 },
                 "input": {

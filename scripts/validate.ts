@@ -28,7 +28,13 @@ const result = packSchema.parse({
   materials: packs.flatMap((p) => p.materials),
 });
 for (const s of sets) {
-  console.log(s.id, s.words.length);
+  console.log(
+    s.id,
+    s.words.length,
+    "语境题",
+    s.words.filter((w) => w.cloze).length,
+  );
+  for (const w of s.words) if (w.cloze) vocabItem(s, w, "语境选词");
   if (s.words.length >= 4)
     for (const w of s.words) vocabItem(s, w, "英文选中文");
 }

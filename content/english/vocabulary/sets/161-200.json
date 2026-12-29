@@ -14,7 +14,16 @@
       ],
       "pos": "conj.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "Mia kept running _____ her legs were tired and the finish line was still far away.",
+        "distractors": [
+          "widely",
+          "naturally",
+          "extremely"
+        ],
+        "analysis": "腿已经很累，却仍在跑。两个分句构成让步关系，用 although 连接。"
+      }
     },
     {
       "id": "w162",
@@ -31,7 +40,16 @@
       ],
       "pos": "adj. / adv.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The flight from Shanghai to London is _____, so we won't land anywhere along the way.",
+        "distractors": [
+          "solo",
+          "botanical",
+          "financial"
+        ],
+        "analysis": "途中不降落，说明是直飞航班。nonstop 表示中途不停的。"
+      }
     },
     {
       "id": "w163",
@@ -49,7 +67,16 @@
       ],
       "pos": "adj. / adv. / n.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The pianist usually plays with an orchestra, but tonight she will give a _____ performance with no other musicians.",
+        "distractors": [
+          "nonstop",
+          "commercial",
+          "financial"
+        ],
+        "analysis": "没有其他乐手参与，对应 a solo performance，意为独奏。"
+      }
     },
     {
       "id": "w164",
@@ -66,7 +93,16 @@
       ],
       "pos": "n.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "Always look both ways before _____ a busy street.",
+        "distractors": [
+          "circulate",
+          "occupies",
+          "qualify"
+        ],
+        "analysis": "before 后接动名词，crossing a street 意为过马路。"
+      }
     },
     {
       "id": "w165",
@@ -79,7 +115,16 @@
       ],
       "pos": "n.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "As a young _____, she learned to fly small planes before moving on to passenger jets.",
+        "distractors": [
+          "merchant",
+          "seaman",
+          "inventor"
+        ],
+        "analysis": "从驾驶小型飞机到客机，职业线索指向飞行员 aviator。"
+      }
     },
     {
       "id": "w166",
@@ -89,7 +134,16 @@
       "aliases": [],
       "pos": "专有名词",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "To sail directly from New York to London, you have to cross the _____.",
+        "distractors": [
+          "harbor",
+          "port",
+          "interior"
+        ],
+        "analysis": "纽约和伦敦分别位于大西洋两岸。海洋名称前通常用 the。"
+      }
     },
     {
       "id": "w167",
@@ -106,7 +160,16 @@
       ],
       "pos": "v.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "Only the top two teams in each group will _____ for the final round.",
+        "distractors": [
+          "circulate",
+          "harbor",
+          "solo"
+        ],
+        "analysis": "小组排名决定晋级资格。qualify for 表示取得参加某轮比赛的资格。"
+      }
     },
     {
       "id": "w168",
@@ -122,7 +185,16 @@
       ],
       "pos": "n. pl.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "Hydrogen and oxygen are the two chemical _____ that make up water.",
+        "distractors": [
+          "ducts",
+          "centuries",
+          "temperatures"
+        ],
+        "analysis": "水由氢元素和氧元素组成。chemical elements 指化学元素。"
+      }
     },
     {
       "id": "w169",
@@ -142,7 +214,16 @@
       ],
       "pos": "adj. / v.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The school was _____ in 1950 and welcomed its first students that autumn.",
+        "distractors": [
+          "debated",
+          "exemplified",
+          "solo"
+        ],
+        "analysis": "首届学生在同年入学，说明这里说的是创校时间。be established 表示成立。"
+      }
     },
     {
       "id": "w170",
@@ -155,7 +236,16 @@
       ],
       "pos": "n.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The children clapped their hands in time with the _____ of the drums.",
+        "distractors": [
+          "gospel",
+          "interior",
+          "taxation"
+        ],
+        "analysis": "in time with 表示与节拍同步。击鼓时有规律的节拍就是 rhythm。"
+      }
     },
     {
       "id": "w171",
@@ -171,7 +261,16 @@
       ],
       "pos": "n.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The guitarist played a twelve-bar _____, a style of music often associated with feelings of sadness.",
+        "distractors": [
+          "rhythm",
+          "gospel",
+          "commercial"
+        ],
+        "analysis": "twelve-bar blues 是音乐中的“十二小节布鲁斯”，题干还给出了忧伤的情绪线索。"
+      }
     },
     {
       "id": "w172",
@@ -186,7 +285,16 @@
       ],
       "pos": "n.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "At the Sunday service, the choir sang _____ music about faith and hope.",
+        "distractors": [
+          "botanical",
+          "financial",
+          "commercial"
+        ],
+        "analysis": "礼拜、唱诗班和信仰都指向 gospel music，即福音音乐。"
+      }
     },
     {
       "id": "w173",
@@ -201,7 +309,16 @@
       ],
       "pos": "adv.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The textbook is now _____ used in schools across more than fifty countries.",
+        "distractors": [
+          "extremely",
+          "nonstop",
+          "solo"
+        ],
+        "analysis": "超过五十个国家的学校使用这本教材，强调使用范围广。widely used 表示广泛使用。"
+      }
     },
     {
       "id": "w174",
@@ -215,7 +332,16 @@
       ],
       "pos": "adj.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "Her research changed the way doctors treat patients, making her one of the most _____ scientists of her generation.",
+        "distractors": [
+          "botanical",
+          "financial",
+          "commercial"
+        ],
+        "analysis": "研究成果改变了医生的做法，说明这位科学家很有影响力。"
+      }
     },
     {
       "id": "w175",
@@ -231,7 +357,16 @@
       ],
       "pos": "adv.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "These wildflowers grow _____ on the island without anyone planting or watering them.",
+        "distractors": [
+          "extremely",
+          "solo",
+          "financial"
+        ],
+        "analysis": "没有人工种植或浇水，说明野花是自然生长的。grow naturally 表示自然生长。"
+      }
     },
     {
       "id": "w176",
@@ -247,7 +382,16 @@
       ],
       "pos": "n. / v.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "A high wall protects the fishing boats from large waves while they are anchored in the _____.",
+        "distractors": [
+          "capital",
+          "institution",
+          "interior"
+        ],
+        "analysis": "防浪堤、渔船和停泊都指向能让船只避风的港湾 harbor。"
+      }
     },
     {
       "id": "w177",
@@ -264,7 +408,16 @@
       ],
       "pos": "n. / adj.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "Canberra, rather than Sydney, is the _____ of Australia.",
+        "distractors": [
+          "port",
+          "industry",
+          "education"
+        ],
+        "analysis": "题目询问澳大利亚的首都。capital 在这里表示首都。"
+      }
     },
     {
       "id": "w178",
@@ -280,7 +433,16 @@
       ],
       "pos": "n. pl.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The bridge is three _____ old. It was built exactly 300 years ago.",
+        "distractors": [
+          "elements",
+          "gases",
+          "temperatures"
+        ],
+        "analysis": "一个世纪为一百年，三百年就是三个世纪，用复数 centuries。"
+      }
     },
     {
       "id": "w179",
@@ -293,7 +455,16 @@
       ],
       "pos": "adj.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The university's _____ garden has a collection of rare plants from five continents.",
+        "distractors": [
+          "financial",
+          "nonstop",
+          "solo"
+        ],
+        "analysis": "珍稀植物是关键线索。botanical garden 是固定搭配，意为植物园。"
+      }
     },
     {
       "id": "w180",
@@ -309,7 +480,16 @@
       ],
       "pos": "v.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "Our school library _____ the entire top floor, leaving no room there for classrooms.",
+        "distractors": [
+          "circulate",
+          "qualify",
+          "exemplified"
+        ],
+        "analysis": "主语 library 是单数，描述目前占用的空间，故用 occupies。"
+      }
     },
     {
       "id": "w181",
@@ -323,7 +503,16 @@
       ],
       "pos": "n.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The government raises money for public services through _____, collecting a share of people's income.",
+        "distractors": [
+          "education",
+          "commercial",
+          "rhythm"
+        ],
+        "analysis": "从收入中征收部分款项以支付公共开支，指的是 taxation。"
+      }
     },
     {
       "id": "w182",
@@ -340,7 +529,16 @@
       ],
       "pos": "v.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "Students on opposite sides of the issue _____ whether phones should be allowed in class.",
+        "distractors": [
+          "established",
+          "exemplified",
+          "occupies"
+        ],
+        "analysis": "双方意见相反并就一个问题展开辩论，常用 debated whether 引出争议内容。"
+      }
     },
     {
       "id": "w183",
@@ -354,7 +552,16 @@
       ],
       "pos": "n.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The silk _____ bought cloth from local weavers and sold it to shops overseas.",
+        "distractors": [
+          "aviator",
+          "seaman",
+          "inventor"
+        ],
+        "analysis": "从织工处买入再转售是商人的工作，silk merchant 指丝绸商人。"
+      }
     },
     {
       "id": "w184",
@@ -367,7 +574,16 @@
       ],
       "pos": "n.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "An experienced _____ taught the new crew how to tie knots and handle the sails.",
+        "distractors": [
+          "merchant",
+          "inventor",
+          "aviator"
+        ],
+        "analysis": "船员、绳结和帆都指向在船上工作的水手 seaman。"
+      }
     },
     {
       "id": "w185",
@@ -384,7 +600,16 @@
       ],
       "pos": "v.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "Open both windows to let fresh air _____ freely around the room.",
+        "distractors": [
+          "qualify",
+          "harbor",
+          "port"
+        ],
+        "analysis": "let 后接动词原形。开窗的目的是让空气流通，故用 circulate。"
+      }
     },
     {
       "id": "w186",
@@ -398,7 +623,16 @@
       ],
       "pos": "n. pl.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "At room temperature, oxygen and nitrogen are both _____, not liquids or solids.",
+        "distractors": [
+          "ducts",
+          "centuries",
+          "temperatures"
+        ],
+        "analysis": "与液体和固体相对的是气体。两种气体用复数 gases。"
+      }
     },
     {
       "id": "w187",
@@ -413,7 +647,16 @@
       ],
       "pos": "n. pl.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The heating system sends warm air through metal _____ hidden above the ceiling.",
+        "distractors": [
+          "elements",
+          "gases",
+          "centuries"
+        ],
+        "analysis": "暖气系统需要用管道输送空气，air ducts 就是通风管道。"
+      }
     },
     {
       "id": "w188",
@@ -426,7 +669,16 @@
       ],
       "pos": "n.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The _____ of this machine spent years designing and testing it before applying for a patent.",
+        "distractors": [
+          "aviator",
+          "merchant",
+          "seaman"
+        ],
+        "analysis": "设计、测试机器并申请专利，这些线索指向发明人 inventor。"
+      }
     },
     {
       "id": "w189",
@@ -442,7 +694,16 @@
       ],
       "pos": "n.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The college began as a small school and grew into a respected educational _____.",
+        "distractors": [
+          "taxation",
+          "rhythm",
+          "port"
+        ],
+        "analysis": "一所学校可以发展成为教育机构。educational institution 表示教育机构。"
+      }
     },
     {
       "id": "w190",
@@ -456,7 +717,16 @@
       ],
       "pos": "n.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The scholarship will help her continue her _____ at university after high school.",
+        "distractors": [
+          "taxation",
+          "industry",
+          "harbor"
+        ],
+        "analysis": "奖学金让她能继续接受教育，continue her education 是常见搭配。"
+      }
     },
     {
       "id": "w191",
@@ -473,7 +743,16 @@
       ],
       "pos": "n.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "To connect the keyboard, plug its cable into the USB _____ on your laptop.",
+        "distractors": [
+          "industry",
+          "capital",
+          "interior"
+        ],
+        "analysis": "USB port 指电脑上的 USB 接口。此处 port 是计算机用语。"
+      }
     },
     {
       "id": "w192",
@@ -490,7 +769,16 @@
       ],
       "pos": "adj. / n.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "During the break in the TV show, we watched a thirty-second _____ for a new brand of shoes.",
+        "distractors": [
+          "financial",
+          "institution",
+          "taxation"
+        ],
+        "analysis": "电视节目间隙播放的产品广告，commercial 在这里作可数名词。"
+      }
     },
     {
       "id": "w193",
@@ -507,7 +795,16 @@
       ],
       "pos": "adj.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The college offers _____ aid to students who cannot afford tuition fees.",
+        "distractors": [
+          "commercial",
+          "botanical",
+          "influential"
+        ],
+        "analysis": "题干说学生无法承担学费，因此需要 financial aid，即经济资助。"
+      }
     },
     {
       "id": "w194",
@@ -522,7 +819,16 @@
       ],
       "pos": "n.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "Thousands of people in this region work in the car _____, making engines and other parts.",
+        "distractors": [
+          "institution",
+          "education",
+          "taxation"
+        ],
+        "analysis": "发动机和零件的生产属于汽车工业。car industry 表示汽车工业。"
+      }
     },
     {
       "id": "w195",
@@ -539,7 +845,16 @@
       ],
       "pos": "n. / adj.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The house looks plain from the outside, but its _____ is full of colorful paintings.",
+        "distractors": [
+          "industry",
+          "capital",
+          "port"
+        ],
+        "analysis": "outside 与空格处形成对比，挂满画的是房屋内部 interior。"
+      }
     },
     {
       "id": "w196",
@@ -556,7 +871,16 @@
       ],
       "pos": "adv.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The writer uses an expression that is _____ British and rarely heard outside the UK.",
+        "distractors": [
+          "widely",
+          "nonstop",
+          "solo"
+        ],
+        "analysis": "这种说法为英国所特有，在别处少见。peculiarly 在此意为独特地。"
+      }
     },
     {
       "id": "w197",
@@ -572,7 +896,16 @@
       ],
       "pos": "adv.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The metal handle was _____ hot, so I had to use a thick glove to touch it.",
+        "distractors": [
+          "widely",
+          "solo",
+          "nonstop"
+        ],
+        "analysis": "需要戴厚手套说明温度很高。extremely 修饰形容词 hot，表示程度。"
+      }
     },
     {
       "id": "w198",
@@ -589,7 +922,16 @@
       ],
       "pos": "v.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "By calmly guiding everyone to safety, the captain _____ the kind of courage we had read about in books.",
+        "distractors": [
+          "debated",
+          "occupies",
+          "qualify"
+        ],
+        "analysis": "船长用行动展现了书中描写的勇气。exemplified 表示以实例体现。"
+      }
     },
     {
       "id": "w199",
@@ -601,7 +943,16 @@
       ],
       "pos": "n.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The balloons floated up because they were filled with _____, a gas lighter than air.",
+        "distractors": [
+          "taxation",
+          "gospel",
+          "rhythm"
+        ],
+        "analysis": "能使气球升空、比空气轻的气体是氦气 helium。"
+      }
     },
     {
       "id": "w200",
@@ -616,7 +967,17 @@
       ],
       "pos": "n. pl.",
       "source": "原始词表 161–200 · 中文为参考释义",
-      "reviewed": false
+      "reviewed": false,
+      "cloze": {
+        "stem": "The weather report says that daytime _____ will rise from 18°C to 26°C this week.",
+        "distractors": [
+          "gases",
+          "ducts",
+          "centuries"
+        ],
+        "analysis": "摄氏度是温度单位。daytime temperatures 表示白天气温。"
+      }
     }
-  ]
+  ],
+  "revision": 2
 }

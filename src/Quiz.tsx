@@ -21,7 +21,27 @@ import {
 import { grade, finish, score, createRun, duration } from "./engine";
 import { go, Modal, Toggle, Field, useApp, Title } from "./ui";
 import { Prompt, Rich } from "./Rich";
+function letter(i: Item, pick?: string) {
+  const n = pick ? i.q.options.indexOf(pick) : -1;
+  return n < 0 ? "—" : String.fromCharCode(65 + n);
+}
+function Sentence({ item, number }: { item: Item; number: number }) {
+  const [start, end] = item.q.stem.split("_____");
+  return (
+    <p className="sentence" lang="en">
+      <strong>{number}.</strong> {start}
+      <span className="gap" aria-label="空格">
+        _____
+      </span>
+      {end}
+    </p>
+  );
+}
 export function solution(i: Item) {
+  if (i.mode === "语境选词")
+    return (
+      letter(i, i.q.answers[0]) + ". " + i.q.answers[0] + " · " + i.word?.zh
+    );
   return i.word && i.mode !== "中文写英文" && i.mode !== "中文选英文"
     ? [i.word.zh, ...i.word.aliases].join(" / ")
     : i.q.answers.join(" / ");
@@ -282,6 +302,9 @@ export function Quiz({ r }: { r: Run }) {
             onClick={() => change(j)}
           >
             {j + 1}
+            {t.mode === "语境选词" && t.picks.length > 0 && (
+              <strong>{letter(t, t.picks[0])}</strong>
+            )}
             {t.mark ? "*" : ""}
           </button>
         ))}
@@ -355,14 +378,29 @@ export function Quiz({ r }: { r: Run }) {
         </button>
       </header>
       <div className="question" ref={scroll}>
-        <div className="paper stack">
+        <div
+          className={
+            "paper stack" + (i.mode === "语境选词" ? " clozePaper" : "")
+          }
+        >
           <header>
             <small>
               第 {idx + 1} / {r.items.length} 题　·　{i.mode || q.kind}
             </small>
-            <small>{i.word ? "原编号 " + i.word.no : q.points + " 分"}</small>
+            <small>
+              {i.word && i.mode !== "语境选词"
+                ? "原编号 " + i.word.no
+                : q.points + " 分"}
+            </small>
           </header>
-          {i.word ? (
+          {i.mode === "语境选词" ? (
+            <>
+              <p className="instruction" lang="en">
+                Choose the best answer to complete the sentence.
+              </p>
+              <Sentence item={i} number={idx + 1} />
+            </>
+          ) : i.word ? (
             <div
               className={"word " + (card ? "flip" : "")}
               onClick={() => {
@@ -435,7 +473,11 @@ export function Quiz({ r }: { r: Run }) {
                   onClick={() => choose(o)}
                 >
                   <b>{String.fromCharCode(j + 65)}</b>
-                  <Rich text={o} />
+                  {i.mode === "语境选词" ? (
+                    <span lang="en">{o}</span>
+                  ) : (
+                    <Rich text={o} />
+                  )}
                 </button>
               ))}
             </div>
@@ -612,13 +654,68 @@ export function Result({ r }: { r: Run }) {
           </>
         )}
       </section>
+      {r.items.every((t) => t.mode === "语境选词") && (
+        <section className="panel stack">
+          <header>
+            <h2>答题卡</h2>
+            <small>勾为正确，叉为错误，横线为未答</small>
+          </header>
+          <div className="answerMap">
+            {r.items.map((t, n) => (
+              <button
+                key={n}
+                className={
+                  t.result === "对"
+                    ? "correct"
+                    : t.result === "错"
+                      ? "incorrect"
+                      : ""
+                }
+                onClick={() => {
+                  set(false);
+                  requestAnimationFrame(() =>
+                    document
+                      .getElementById("review-" + n)
+                      ?.scrollIntoView({ block: "start" }),
+                  );
+                }}
+              >
+                {n + 1} <b>{letter(t, t.picks[0])}</b>
+                {t.result === "对" ? "✓" : t.result === "错" ? "×" : ""}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
       {r.items.map((i, j) =>
         only && !weak.includes(i) ? null : (
-          <section className="panel stack" key={j}>
+          <section id={"review-" + j} className="panel stack" key={j}>
             <small>
               第 {j + 1} 题 · {i.q.points} 分
             </small>
-            <Prompt q={i.q} />
+            {i.mode === "语境选词" ? (
+              <>
+                <Sentence item={i} number={j + 1} />
+                <div className="reviewOptions">
+                  {i.q.options.map((o, k) => (
+                    <span
+                      className={
+                        i.q.answers.includes(o)
+                          ? "correct"
+                          : i.picks.includes(o)
+                            ? "incorrect"
+                            : ""
+                      }
+                      key={o}
+                    >
+                      {String.fromCharCode(65 + k)}. {o}
+                    </span>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <Prompt q={i.q} />
+            )}
             <div>我的答案　{answer(i) || levels[i.level!] || "未作答"}</div>
             <Feedback
               i={i}

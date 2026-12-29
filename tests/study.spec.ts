@@ -59,6 +59,7 @@ test("四科导航、翻卡、收藏、答题状态与离线刷新", async ({
 test("英译中 40 题、考试隐藏答案、待确认、错题与重练", async ({ page: p }) => {
   p.on("dialog", (x) => x.accept());
   await visit(p, "words/模拟考试");
+  await btn(p, "英文写中文").click();
   await p.getByText("开始考试").click();
   for (const [j, w] of seed.words.entries()) {
     await expect(p.locator(".word h2")).toHaveText(w.en);
@@ -176,6 +177,45 @@ test("键盘选择、双向选择及答对自动前进", async ({ page: p }) => 
     await expect(p.locator(".feedback")).toContainText("回答正确");
     await btn(p, "保存退出").click();
   }
+});
+test("语境选词仿卷，25 题百分制、刷新续答、答题卡与重练", async ({
+  page: p,
+}) => {
+  await visit(p, "words/模拟考试");
+  await expect(btn(p, "语境选词")).toHaveAttribute("aria-pressed", "true");
+  await btn(p, "仿卷 · 25 题 × 4 分").click();
+  await expect(p.getByText("共 100 分")).toBeVisible();
+  await p.getByText("开始考试").click();
+  const seen = new Set<string>();
+  for (let j = 0; j < 25; j++) {
+    const sentence = await p.locator(".sentence").innerText();
+    const w = seed.words.find((w) => sentence.includes(w.cloze.stem))!;
+    expect(w).toBeDefined();
+    seen.add(w.en);
+    const choices = await p.locator(".choices span").allTextContents();
+    const index = choices.indexOf(w.en);
+    expect(index).toBeGreaterThan(-1);
+    await p.keyboard.press("abcd"[(index + Number(j === 0)) % 4]);
+    await expect(p.locator(".feedback,.right,.pronounce,.word")).toHaveCount(0);
+    if (j === 0) {
+      await p.reload();
+      await expect(p.locator(".choices span")).toHaveText(choices);
+      await expect(p.locator(".choices .selected span")).toHaveText(
+        choices[(index + 1) % 4],
+      );
+    }
+    if (j < 24) await btn(p, "下一题").click();
+  }
+  expect(seen.size).toBe(25);
+  p.once("dialog", (d) => d.accept());
+  await p.locator(".controls button").nth(1).click();
+  await expect(p.locator("main h2").first()).toContainText("96 / 100");
+  await expect(p.locator(".answerMap .incorrect")).toHaveCount(1);
+  await expect(p.locator(".answerMap .correct")).toHaveCount(24);
+  await expect(p.locator(".feedback")).toHaveCount(25);
+  await btn(p, "重练错题与未答").click();
+  await expect(p.locator(".paper header")).toContainText("1 / 1");
+  await expect(p.locator(".sentence")).toBeVisible();
 });
 test("浏览器关闭重开保留进度", async ({}, info) => {
   const dir = info.outputPath("profile");

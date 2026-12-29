@@ -14,6 +14,7 @@ import {
   levels,
   modes,
   setSchema,
+  supportsCloze,
   uid,
   type Deck,
   type Mode,
@@ -50,7 +51,7 @@ export function startVocab(
   });
   return createRun(
     "english",
-    d.name + " · " + (exam ? "模拟考试" : mode),
+    d.name + " · " + (exam ? "模拟考试 · " + mode : mode),
     items,
     { exam, minutes, back, sensitive, deck: d.id },
   );
@@ -490,7 +491,10 @@ export function WordList({
 function Practice({ d, tab }: { d: Deck; tab: string }) {
   const { mem, start, s, toast } = useApp(),
     exam = tab === "模拟考试";
-  const [mode, m] = useState<Mode>(exam ? modes[0] : modes[4]),
+  const hasCloze = supportsCloze(d);
+  const [mode, m] = useState<Mode>(
+      exam ? (hasCloze ? "语境选词" : "英文写中文") : "单词卡片",
+    ),
     [filter, f] = useState(tab === "错词强化" ? "错词" : "全部"),
     [random, mix] = useState(false),
     [back, b] = useState(true),
@@ -527,7 +531,9 @@ function Practice({ d, tab }: { d: Deck; tab: string }) {
       </header>
       <div className="modegrid">
         {modes
+          .filter((x) => x !== "语境选词" || hasCloze)
           .filter((x) => (exam ? x !== "单词卡片" : x !== "混合考试"))
+          .sort((a, b) => Number(b === "语境选词") - Number(a === "语境选词"))
           .sort((a, b) => Number(b === "单词卡片") - Number(a === "单词卡片"))
           .map((v) => (
             <button
@@ -540,6 +546,43 @@ function Practice({ d, tab }: { d: Deck; tab: string }) {
             </button>
           ))}
       </div>
+      {mode === "语境选词" && (
+        <div className="clozeInfo">
+          <p>每题一个英文句子，从 A–D 中选出最适合填入空格的词。</p>
+          {exam && words.length >= 25 && (
+            <div className="row">
+              <button
+                onClick={() => {
+                  subset(true);
+                  n("25");
+                  mix(true);
+                  p("4");
+                }}
+              >
+                仿卷 · 25 题 × 4 分
+              </button>
+              <button
+                onClick={() => {
+                  subset(false);
+                  mix(false);
+                  p("1");
+                }}
+              >
+                全库 · {words.length} 题
+              </button>
+              <strong>
+                共{" "}
+                {Number(
+                  (
+                    (sample ? Number(count) : words.length) * Number(points)
+                  ).toFixed(2),
+                )}{" "}
+                分
+              </strong>
+            </div>
+          )}
+        </div>
+      )}
       {!exam && (
         <Select
           label="练习范围"
@@ -596,7 +639,8 @@ function Practice({ d, tab }: { d: Deck; tab: string }) {
       </div>
       {exam && (
         <small>
-          交卷后统一评分。退出仍继续计时，无法匹配的中文答案需自行核对。
+          交卷后统一评分。退出仍继续计时。
+          {mode === "英文写中文" && "无法匹配的中文答案需自行核对。"}
         </small>
       )}
       <button

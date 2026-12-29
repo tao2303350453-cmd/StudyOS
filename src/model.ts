@@ -48,6 +48,7 @@ export const modes = [
   "中文写英文",
   "单词卡片",
   "混合考试",
+  "语境选词",
 ] as const;
 export type Mode = (typeof modes)[number];
 export const levels = ["不认识", "模糊记得", "认识", "已掌握"];
@@ -79,6 +80,16 @@ export const wordSchema = z.object({
   audio: str.default(""),
   other: strings,
   example: str.default(""),
+  cloze: z
+    .object({
+      stem: text.refine(
+        (s) => s.split("_____").length === 2 && !/_{6}/.test(s),
+        "请用五个下划线标记唯一空格",
+      ),
+      distractors: z.array(text).length(3),
+      analysis: text,
+    })
+    .optional(),
   hint: str.default(""),
   forms: strings,
   lemma: str.default(""),
@@ -107,8 +118,41 @@ export const setSchema = z
       unique(s.words.map((w) => w.no)) &&
       unique(s.words.map((w) => w.en.toLowerCase())),
     { message: "词条 ID、编号或英文重复" },
-  );
+  )
+  .superRefine((d, ctx) => {
+    const pool = new Set(d.words.map((w) => w.en));
+    d.words.forEach((w, i) => {
+      if (
+        w.cloze &&
+        (!unique([w.en, ...w.cloze.distractors]) ||
+          w.cloze.distractors.some((x) => !pool.has(x)))
+      )
+        ctx.addIssue({
+          code: "custom",
+          path: ["words", i, "cloze"],
+          message: "干扰项必须为同库的三个不同英文词条，且不能包含答案",
+        });
+    });
+  });
 export type Deck = z.infer<typeof setSchema>;
+export function supportsCloze(d: Deck) {
+  return d.words.length > 0 && d.words.every((w) => !!w.cloze);
+}
+export function addMissingClozes(local: Deck, incoming: Deck) {
+  if (local.id !== incoming.id) return;
+  const additions = new Map(incoming.words.map((w) => [w.id, w]));
+  const available = new Set(local.words.map((w) => w.en));
+  for (const w of local.words) {
+    const match = additions.get(w.id);
+    if (
+      !w.cloze &&
+      match?.no === w.no &&
+      match.en === w.en &&
+      match.cloze?.distractors.every((o) => available.has(o))
+    )
+      w.cloze = match.cloze;
+  }
+}
 const common = {
   ...base,
   subject: z.enum(ids),

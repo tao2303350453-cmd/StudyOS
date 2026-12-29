@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { day, migrate, packSchema, type State } from "./model";
-import { backup, restoreFiles, published } from "./store";
+import { backup, restoreFiles, published, includePublished } from "./store";
 import { Modal, saveJson, Select, Title, useApp } from "./ui";
 export function Settings() {
   const { s, edit, log, toast } = useApp(),
@@ -11,7 +11,7 @@ export function Settings() {
       fail("");
       const raw = JSON.parse(await file.text());
       if (restore) {
-        const next = migrate(raw);
+        const next = includePublished(migrate(raw));
         set({
           label:
             "备份版本 " +

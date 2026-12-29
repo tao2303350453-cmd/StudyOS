@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "id": "replace-cloze-id",
+  "name": "语境选词示例 · 职业",
+  "created": "2026-12-29",
+  "words": [
+    {
+      "id": "w165",
+      "no": 165,
+      "en": "aviator",
+      "zh": "飞行员",
+      "aliases": [
+        "飞机驾驶员",
+        "飞行家"
+      ],
+      "pos": "n.",
+      "source": "原始词表 161–200 · 中文为参考释义",
+      "reviewed": false,
+      "cloze": {
+        "stem": "As a young _____, she learned to fly small planes before moving on to passenger jets.",
+        "distractors": [
+          "merchant",
+          "seaman",
+          "inventor"
+        ],
+        "analysis": "从驾驶小型飞机到客机，职业线索指向飞行员 aviator。"
+      }
+    },
+    {
+      "id": "w183",
+      "no": 183,
+      "en": "merchant",
+      "zh": "商人",
+      "aliases": [
+        "商家",
+        "商户",
+        "批发商"
+      ],
+      "pos": "n.",
+      "source": "原始词表 161–200 · 中文为参考释义",
+      "reviewed": false,
+      "cloze": {
+        "stem": "The silk _____ bought cloth from local weavers and sold it to shops overseas.",
+        "distractors": [
+          "aviator",
+          "seaman",
+          "inventor"
+        ],
+        "analysis": "从织工处买入再转售是商人的工作，silk merchant 指丝绸商人。"
+      }
+    },
+    {
+      "id": "w184",
+      "no": 184,
+      "en": "seaman",
+      "zh": "海员",
+      "aliases": [
+        "水手",
+        "船员"
+      ],
+      "pos": "n.",
+      "source": "原始词表 161–200 · 中文为参考释义",
+      "reviewed": false,
+      "cloze": {
+        "stem": "An experienced _____ taught the new crew how to tie knots and handle the sails.",
+        "distractors": [
+          "merchant",
+          "inventor",
+          "aviator"
+        ],
+        "analysis": "船员、绳结和帆都指向在船上工作的水手 seaman。"
+      }
+    },
+    {
+      "id": "w188",
+      "no": 188,
+      "en": "inventor",
+      "zh": "发明家",
+      "aliases": [
+        "发明者",
+        "发明人"
+      ],
+      "pos": "n.",
+      "source": "原始词表 161–200 · 中文为参考释义",
+      "reviewed": false,
+      "cloze": {
+        "stem": "The _____ of this machine spent years designing and testing it before applying for a patent.",
+        "distractors": [
+          "aviator",
+          "merchant",
+          "seaman"
+        ],
+        "analysis": "设计、测试机器并申请专利，这些线索指向发明人 inventor。"
+      }
+    }
+  ]
+}

@@ -134,6 +134,22 @@ for (const [width, height] of [
     await fit();
     await p.screenshot({ path: "output/playwright/dark-" + width + ".png" });
     await goto(p, "words/模拟考试");
+    await p.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+    await p.getByText("开始考试").click();
+    await expect(p.locator(".sentence")).toContainText("Mia kept running");
+    await expect(p.locator(".choices button")).toHaveCount(4);
+    expect(await boxes()).toEqual(original);
+    await fit();
+    await p.screenshot({
+      path: "output/playwright/sentence-" + width + ".png",
+      animations: "disabled",
+    });
+    await p.locator(".choices button").first().click();
+    await controls.last().click();
+    await expect(p.locator(".sentence")).toContainText("Shanghai");
+    expect(await boxes()).toEqual(original);
+    await goto(p, "words/模拟考试");
+    await button(p, "英文写中文").click();
     await p.getByText("开始考试").click();
     await p.locator("textarea").focus();
     if (touch) {
